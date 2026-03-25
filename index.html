@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>M.E.T.A. — Plano de Parceria Estratégica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg-deep:      #04041e;
+      --bg-dark:      #07073a;
+      --bg-card:      rgba(255,255,255,0.04);
+      --blue-deep:    #1a1a8e;
+      --blue-mid:     #2b35d4;
+      --blue-bright:  #4455ff;
+      --blue-light:   #7b8cff;
+      --blue-glow:    rgba(68,85,255,0.25);
+      --white:        #ffffff;
+      --muted:        #9aa0cc;
+      --border:       rgba(68,85,255,0.22);
+      --border-soft:  rgba(255,255,255,0.06);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    /*  HELPERS  */
+    .label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 14px;
+    }
+    .divider {
+      width: 52px; height: 2px;
+      background: linear-gradient(90deg, var(--blue-bright), var(--blue-light));
+      margin: 18px 0 28px;
+      border-radius: 2px;
+    }
+    .h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.85;
+      max-width: 660px;
+      margin-bottom: 48px;
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-bright));
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 40px;
+      margin-bottom: 16px;
+    }
+    .badge-ghost {
+      background: rgba(68,85,255,0.15);
+      border: 1px solid rgba(68,85,255,0.4);
+      color: var(--blue-light);
+    }
+    strong { color: var(--white); font-weight: 600; }
+    /*  COVER  */
+    .cover {
+      min-height: 100vh;
+      background: radial-gradient(ellipse 80% 70% at 65% 25%, #2233bb 0%, #0c0c52 45%, #04041e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 80px 40px;
+    }
+    .cover-orb-1 {
+      position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(68,85,255,0.12) 0%, transparent 70%);
+      top: -180px; right: -180px; pointer-events: none;
+    }
+    .cover-orb-2 {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(68,85,255,0.08) 0%, transparent 70%);
+      bottom: -100px; left: -120px; pointer-events: none;
+    }
+    .cover-eyebrow {
+      font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--blue-light); margin-bottom: 28px; font-weight: 500;
+      position: relative; z-index: 1;
+    }
+    .cover-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(80px, 14vw, 130px);
+      font-weight: 300;
+      letter-spacing: 22px;
+      color: var(--white);
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+    }
+    .cover-subtitle {
+      font-size: clamp(12px, 1.6vw, 15px);
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 52px;
+      position: relative; z-index: 1;
+    }
+    .cover-line {
+      width: 100px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+      margin: 0 auto 36px;
+      position: relative; z-index: 1;
+    }
+    .cover-partners {
+      display: flex; align-items: center; gap: 28px;
+      position: relative; z-index: 1;
+    }
+    .cover-partner-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+    .cover-x {
+      font-size: 22px; color: var(--blue-light);
+      font-weight: 300; opacity: 0.7;
+    }
+    .cover-footer {
+      position: absolute; bottom: 52px; left: 0; right: 0;
+      text-align: center; z-index: 1;
+      font-size: 12px; letter-spacing: 2px;
+      color: rgba(255,255,255,0.3); text-transform: uppercase;
+    }
+    /*  SECTIONS  */
+    .section {
+      padding: 100px clamp(24px, 7vw, 100px);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-alt {
+      background: var(--bg-dark);
+    }
+    .section-alt .section { max-width: 1280px; margin: 0 auto; }
+    .full-section {
+      padding: 100px clamp(24px, 7vw, 100px);
+    }
+    /*  GRID LAYOUTS  */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .two-col-resp { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    /*  CARDS  */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      transition: border-color .3s, transform .3s;
+    }
+    .card:hover { border-color: var(--blue-bright); transform: translateY(-2px); }
+    .card-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--blue-light);
+      margin-bottom: 12px;
+    }
+    .card-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 34px; font-weight: 700; color: var(--white);
+      line-height: 1.1; margin-bottom: 6px;
+    }
+    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    /*  INFO PILLS  */
+    .info-stack { display: flex; flex-direction: column; gap: 16px; }
+    .info-item {
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .info-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--blue-bright); margin-top: 7px; flex-shrink: 0;
+    }
+    .info-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    /*  RESPONSIBILITY BLOCKS  */
+    .resp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .resp-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 44px;
+    }
+    .resp-top {
+      display: flex; align-items: center; gap: 18px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 32px;
+    }
+    .resp-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-bright));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .resp-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700; color: var(--white);
+    }
+    .resp-role {
+      font-size: 11px; color: var(--blue-light);
+      letter-spacing: 2px; text-transform: uppercase; margin-top: 3px;
+    }
+    /*  INVESTMENT  */
+    .invest-card {
+      background: linear-gradient(135deg, rgba(27,27,140,.4), rgba(68,85,255,.15));
+      border: 1px solid rgba(68,85,255,.4);
+      border-radius: 22px;
+      padding: 44px;
+      text-align: center;
+    }
+    .invest-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 54px; font-weight: 700; color: var(--white);
+      line-height: 1; margin-bottom: 10px;
+    }
+    .invest-label {
+      font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--blue-light);
+      margin-bottom: 18px;
+    }
+    .invest-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    /*  ENGINE CARDS  */
+    .engines-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+    .engine-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s;
+    }
+    .engine-card:hover { border-color: var(--blue-bright); }
+    .engine-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--blue-bright), var(--blue-light));
+    }
+    .engine-ghost-num {
+      position: absolute; top: 14px; right: 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px; font-weight: 700;
+      color: var(--blue-bright); opacity: .1; line-height: 1;
+      pointer-events: none;
+    }
+    .engine-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; font-weight: 700; color: var(--white);
+      margin-bottom: 22px;
+    }
+    .engine-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .engine-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: 14px; color: var(--muted); line-height: 1.65;
+    }
+    .engine-item::before {
+      content: '→'; color: var(--blue-light); font-weight: 700;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .engine-full { grid-column: 1 / -1; }
+    .engine-full-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px;
+    }
+    .engine-extra {
+      border-color: rgba(68,85,255,.25);
+      background: rgba(10,10,50,.4);
+    }
+    .engine-extra::before {
+      background: linear-gradient(90deg, rgba(68,85,255,.3), rgba(68,85,255,.15));
+    }
+    /*  MINDMAP SVG  */
+    .mindmap-wrap {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 20px;
+      margin-top: 48px;
+      overflow-x: auto;
+    }
+    /*  TIMELINE  */
+    .timeline { position: relative; margin-top: 52px; }
+    .timeline::before {
+      content: ''; position: absolute;
+      left: 22px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue-bright) 0%, rgba(68,85,255,.15) 100%);
+    }
+    .tl-item { display: flex; gap: 40px; margin-bottom: 40px; padding-left: 64px; position: relative; }
+    .tl-dot {
+      position: absolute; left: 13px; top: 5px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--blue-bright);
+      border: 3px solid var(--bg-deep);
+    }
+    .tl-dot.green { background: #4ade80; }
+    .tl-when {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px; font-weight: 700; color: var(--blue-light);
+      letter-spacing: 1px; min-width: 110px; padding-top: 3px;
+    }
+    .tl-when.green { color: #4ade80; }
+    .tl-body {}
+    .tl-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .tl-title.green { color: #4ade80; }
+    .tl-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    /*  STATS  */
+    .stats-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 48px; }
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 30px;
+      flex: 1; min-width: 140px;
+    }
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px; font-weight: 700; color: var(--white);
+      line-height: 1; margin-bottom: 6px;
+    }
+    .stat-lbl { font-size: 12px; color: var(--muted); letter-spacing: .5px; }
+    /*  GOAL BOX  */
+    .goal-box {
+      background: linear-gradient(135deg, #1a1a8e 0%, #2b35d4 50%, #1a1a8e 100%);
+      border-radius: 28px;
+      padding: 72px 60px;
+      text-align: center;
+      margin-top: 56px;
+      position: relative; overflow: hidden;
+    }
+    .goal-box::before {
+      content: ''; position: absolute;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+      top: -140px; left: -100px; pointer-events: none;
+    }
+    .goal-box::after {
+      content: ''; position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 70%);
+      bottom: -80px; right: -60px; pointer-events: none;
+    }
+    .goal-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(80px, 14vw, 130px);
+      font-weight: 700; color: var(--white);
+      line-height: 1; position: relative; z-index: 1;
+    }
+    .goal-lbl {
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500; color: rgba(255,255,255,.75);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin: 12px 0 24px; position: relative; z-index: 1;
+    }
+    .goal-desc {
+      font-size: 15px; color: rgba(255,255,255,.55);
+      max-width: 560px; margin: 0 auto; line-height: 1.8;
+      position: relative; z-index: 1;
+    }
+    /*  FOOTER  */
+    .footer {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border);
+      padding: 60px clamp(24px, 7vw, 100px);
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 700; color: var(--white);
+      letter-spacing: 3px; margin-bottom: 10px;
+    }
+    .footer-sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .footer-email { font-size: 12px; color: rgba(160,168,208,.5); }
+    /*  FLOWCHART  */
+    .fc { display: flex; flex-direction: column; margin-top: 20px; }
+    .fc-step {
+      background: rgba(43,53,212,0.18);
+      border: 1px solid rgba(68,85,255,0.35);
+      border-radius: 10px;
+      padding: 13px 18px;
+      position: relative;
+    }
+    .fc-step-label {
+      font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--blue-light); font-weight: 700; margin-bottom: 4px;
+    }
+    .fc-step-text { font-size: 13px; color: var(--white); line-height: 1.55; }
+    .fc-step-sub { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+    .fc-arrow {
+      display: flex; align-items: center; justify-content: center;
+      height: 26px; flex-shrink: 0;
+    }
+    .fc-arrow-line {
+      width: 1px; height: 26px;
+      background: linear-gradient(180deg, rgba(68,85,255,.7), rgba(68,85,255,.3));
+      position: relative;
+    }
+    .fc-arrow-line::after {
+      content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid rgba(68,85,255,.7);
+    }
+    .fc-result {
+      background: linear-gradient(135deg, rgba(43,53,212,0.45), rgba(68,85,255,0.25));
+      border: 1px solid var(--blue-bright);
+      border-radius: 10px;
+      padding: 13px 18px;
+      text-align: center;
+    }
+    .fc-result-label {
+      font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--blue-light); font-weight: 700; margin-bottom: 5px;
+    }
+    .fc-result-text { font-size: 13px; color: var(--white); font-weight: 700; line-height: 1.5; }
+    .fc-result-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+    .fc-note {
+      margin-top: 8px; padding: 10px 14px;
+      background: rgba(68,85,255,0.08);
+      border-left: 2px solid rgba(68,85,255,0.4);
+      border-radius: 0 8px 8px 0;
+      font-size: 12px; color: var(--muted); line-height: 1.55;
+    }
+    /*  RESPONSIVE  */
+    @media (max-width: 840px) {
+      .two-col, .resp-grid, .engines-grid, .two-col-resp, .engine-full-inner { grid-template-columns: 1fr; }
+      .three-col { grid-template-columns: 1fr; }
+      .engine-full { grid-column: auto; }
+      .cover-title { letter-spacing: 10px; }
+    }
+  </style>
+</head>
+<body>
+<!--
+     CAPA
+ -->
+<div class="cover">
+  <div class="cover-orb-1"></div>
+  <div class="cover-orb-2"></div>
+  <div class="cover-eyebrow">Plano de Parceria Estratégica · 2026</div>
+  <div class="cover-title">M.E.T.A.</div>
+  <div class="cover-subtitle">Plano Executivo de Marketing &amp; Vendas</div>
+  <div class="cover-line"></div>
+  <div class="cover-partners">
+    <div class="cover-partner-name">UPTALK GROWTH</div>
+    <div class="cover-x">×</div>
+    <div class="cover-partner-name">CARLOS BRITO</div>
+  </div>
+  <div class="cover-footer">Evento · 25 de Abril de 2026 · Charleston, South Carolina — EUA</div>
+</div>
+<!--
+     01 — SOBRE O PROJETO
+ -->
+<div class="section-alt">
+  <div class="section">
+    <div class="label">01 — Sobre o Projeto</div>
+    <div class="two-col">
+      <div>
+        <div class="h1">O que é o M.E.T.A.?</div>
+        <div class="divider"></div>
+        <p style="color:var(--muted); font-size:15px; line-height:1.9; margin-bottom:18px;">
+          O <strong>M.E.T.A.</strong> é um evento presencial de alto impacto criado pelo <strong>Master Trainer Carlos Brito</strong>, voltado para pequenos e médios empreendedores brasileiros nos Estados Unidos.
+        </p>
+        <p style="color:var(--muted); font-size:15px; line-height:1.9; margin-bottom:18px;">
+          Com foco em inteligência emocional aplicada aos negócios, o evento fortalece a liderança, a tomada de decisão e o crescimento sustentável de empreendedores que operam sob alta pressão e desafios culturais no mercado americano.
+        </p>
+        <p style="color:var(--muted); font-size:15px; line-height:1.9;">
+          A parceria com a <strong>Uptalk Growth</strong> tem como objetivo estruturar toda a estratégia de marketing, vendas e comunicação digital do evento, assegurando o atingimento da meta de <strong style="color:var(--blue-light);">60 participantes presenciais</strong>.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div class="card">
+          <div class="card-title"> Data do Evento</div>
+          <div class="card-value">25 de Abril de 2026</div>
+          <div class="card-desc">Charleston, South Carolina — Estados Unidos da América</div>
+        </div>
+        <div class="card">
+          <div class="card-title"> Meta Principal</div>
+          <div class="card-value">60 Participantes</div>
+          <div class="card-desc">Presença física no evento — capacidade máxima do espaço nos arredores de Goose Creek, Cane Bay e Somerville</div>
+        </div>
+        <div class="card">
+          <div class="card-title"> Parceria Estratégica</div>
+          <div class="card-value" style="font-size:22px;">Uptalk Growth × Carlos Brito</div>
+          <div class="card-desc">Uma parceria de troca de valor entre a agência de marketing e o Master Trainer, com papéis claramente definidos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--
+     02 — RESPONSABILIDADES
+ -->
+<div class="section">
+  <div class="label">02 — Responsabilidades da Parceria</div>
+  <div class="h1">Quem faz o quê?</div>
+  <div class="divider"></div>
+  <p class="lead">A divisão de responsabilidades foi estruturada de forma clara e objetiva, com cada parte contribuindo com seus principais ativos e competências.</p>
+  <div class="resp-grid">
+    <!-- Uptalk Growth -->
+    <div class="resp-block">
+      <div class="resp-top">
+        <div class="resp-icon"></div>
+        <div>
+          <div class="resp-name">Uptalk Growth</div>
+          <div class="resp-role">Agência de Marketing</div>
+        </div>
+      </div>
+      <div class="info-stack">
+        <!-- Grupo 1 -->
+        <div style="font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--blue-light); margin-bottom:4px; margin-top:4px;">Infraestrutura Digital</div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Landing Page do Evento</strong> — Desenvolvimento completo da página de vendas; o investimento mínimo de $300 em ferramentas fica a cargo de Carlos Brito</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Plataforma de Vendas e Ingressos</strong> — Seleção e configuração da plataforma de pagamento (possivelmente Stripe) e sistema de entrega do ingresso virtual ao participante</div>
+        </div>
+        <!-- Grupo 2 -->
+        <div style="font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--blue-light); margin-bottom:4px; margin-top:16px;">Campanhas Pagas</div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Gestão de Tráfego Pago</strong> — Gerenciamento e otimização contínua de $500 em anúncios no Meta Ads (Instagram e Facebook), com segmentação focada na região de Charleston</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>10 Roteiros de Vídeo</strong> — Criação de scripts completos para anúncios em vídeo a serem gravados por Carlos Brito e utilizados nas campanhas pagas</div>
+        </div>
+        <!-- Grupo 3 -->
+        <div style="font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--blue-light); margin-bottom:4px; margin-top:16px;">Estratégia Comercial</div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Plano de Vendas Completo</strong> — Estruturação, execução e acompanhamento de toda a estratégia de vendas do evento, incluindo as 5 engrenagens, até o dia 25 de abril</div>
+        </div>
+      </div>
+    </div>
+    <!-- Carlos Brito -->
+    <div class="resp-block">
+      <div class="resp-top">
+        <div class="resp-icon"></div>
+        <div>
+          <div class="resp-name">Carlos Brito</div>
+          <div class="resp-role">Master Trainer · M.E.T.A.</div>
+        </div>
+      </div>
+      <div class="info-stack">
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>25 a 30 Minutos de Palco como Palestrante</strong> — Leonardo terá espaço garantido na programação do evento como palestrante convidado, com tempo restrito de até 30 minutos. O conteúdo será focado em <strong>marketing nos Estados Unidos</strong>: erros muito comuns que empresários brasileiros cometem no mercado americano e pontos críticos que todo empreendedor precisa entender sobre marketing aqui nos EUA. Ao final, haverá uma menção breve e discreta à Uptalk Growth</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>2 Ingressos Cortesia</strong> — Um ingresso para Leonardo e um ingresso para Giulia. A presença de Giulia é estratégica: ela possui <strong>mais de 76.000 seguidores</strong> nas redes sociais — <strong>56.000 no perfil @ingles.doimigrante</strong> e <strong>20.000 no perfil @uptalk</strong> — com grande concentração na região de Charleston e altíssimo nível de engajamento com o público local. Giulia também irá divulgar o evento nos stories dela durante o mês de abril</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Ativação da Lista de Patrocinadores</strong> — Contato ativo com lista de 10 a 20 patrocinadores, solicitando que cada um traga ao menos 3 a 5 pessoas para o evento</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Lives com Patrocinadores</strong> — Realização de 7 a 10 lives nos perfis dos patrocinadores nos dias que antecedem o evento, com giveaway de 3 ingressos gratuitos</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Abordagem da Lista Quente</strong> — Contato direto e personalizado com mais de 100 pessoas que já demonstraram interesse no evento ou em seu trabalho</div>
+        </div>
+        <div class="info-item">
+          <div class="info-dot"></div>
+          <div class="info-text"><strong>Investimento Financeiro</strong> — Aporte de <strong>$300+</strong> em ferramentas para a landing page e <strong>$500</strong> em tráfego pago para as campanhas de Meta Ads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--
+     03 — INVESTIMENTO
+ -->
+<div class="section-alt">
+  <div class="section">
+    <div class="label">03 — Estrutura de Investimento</div>
+    <div class="h1">O que cada parte investe?</div>
+    <div class="divider"></div>
+    <p class="lead">Carlos Brito aporta o capital financeiro. A Uptalk Growth aporta expertise, execução completa e horas de trabalho estratégico. Ambos investem com o que têm de mais valioso.</p>
+    <div style="display:grid; grid-template-columns:5fr 7fr; gap:36px; margin-top:8px; align-items:start;">
+      <!-- Carlos Brito — 3 itens (menor, mais contido) -->
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid var(--border-soft);">Carlos Brito — Capital Financeiro</div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="invest-card" style="padding:28px 32px;">
+            <div class="invest-value" style="font-size:42px;">$300<span style="font-size:22px;">+</span></div>
+            <div class="invest-label">Ferramentas · Landing Page</div>
+            <div class="invest-desc">Ferramentas, plataformas e hospedagem para o desenvolvimento e operação da página de vendas</div>
+          </div>
+          <div class="invest-card" style="padding:28px 32px;">
+            <div class="invest-value" style="font-size:42px;">$500</div>
+            <div class="invest-label">Orçamento · Meta Ads</div>
+            <div class="invest-desc">Investimento em anúncios no Instagram e Facebook, gerenciados pela Uptalk Growth com foco em Charleston, SC</div>
+          </div>
+          <div class="invest-card" style="padding:28px 32px;">
+            <div class="invest-value" style="font-size:26px; margin-bottom:8px;">25–30 Min</div>
+            <div class="invest-label">Palco · Espaço de Fala</div>
+            <div class="invest-desc">Tempo garantido na programação para Leonardo palestrar sobre marketing nos EUA</div>
+          </div>
+        </div>
+      </div>
+      <!-- Uptalk Growth — 3 itens (maior, mais destaque) -->
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--blue-light); margin-bottom:18px; padding-bottom:10px; border-bottom:2px solid var(--blue-bright);">Uptalk Growth — Execução Estratégica Completa</div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="invest-card" style="background:linear-gradient(135deg,rgba(43,53,212,0.35),rgba(68,85,255,0.18)); border-color:rgba(68,85,255,0.65); padding:36px 40px; box-shadow:0 0 40px rgba(68,85,255,0.12);">
+            <div class="invest-value" style="font-size:30px; margin-bottom:10px; background:linear-gradient(135deg,#fff,#a0b0ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Infraestrutura Digital</div>
+            <div class="invest-label" style="color:var(--blue-light);">Landing Page · Plataforma de Vendas · Checkout</div>
+            <div class="invest-desc" style="font-size:14px; margin-top:10px;">Desenvolvimento completo da página de vendas, configuração da plataforma de pagamento e do sistema de entrega de ingressos virtuais ao participante — toda a base técnica do evento construída pela Uptalk</div>
+          </div>
+          <div class="invest-card" style="background:linear-gradient(135deg,rgba(43,53,212,0.35),rgba(68,85,255,0.18)); border-color:rgba(68,85,255,0.65); padding:36px 40px; box-shadow:0 0 40px rgba(68,85,255,0.12);">
+            <div class="invest-value" style="font-size:30px; margin-bottom:10px; background:linear-gradient(135deg,#fff,#a0b0ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Campanhas Pagas</div>
+            <div class="invest-label" style="color:var(--blue-light);">Gestão de Ads · Criação de 10 Roteiros de Vídeo</div>
+            <div class="invest-desc" style="font-size:14px; margin-top:10px;">Criação dos 10 roteiros completos para Carlos Brito gravar, mais gestão e otimização contínua de todas as campanhas no Meta Ads — estratégia, criativos e performance inteiramente gerenciados pela Uptalk</div>
+          </div>
+          <div class="invest-card" style="background:linear-gradient(135deg,rgba(43,53,212,0.35),rgba(68,85,255,0.18)); border-color:rgba(68,85,255,0.65); padding:36px 40px; box-shadow:0 0 40px rgba(68,85,255,0.12);">
+            <div class="invest-value" style="font-size:30px; margin-bottom:10px; background:linear-gradient(135deg,#fff,#a0b0ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Estratégia Comercial</div>
+            <div class="invest-label" style="color:var(--blue-light);">Plano de Vendas · 5 Engrenagens · Coordenação</div>
+            <div class="invest-desc" style="font-size:14px; margin-top:10px;">Estruturação, coordenação e acompanhamento de todas as 5 engrenagens de vendas do lançamento ao dia do evento — o plano comercial completo do M.E.T.A. é elaborado e gerenciado pela Uptalk Growth</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--
+     04 — AS 5 ENGRENAGENS — MAPA MENTAL
+ -->
+<div class="section">
+  <div class="label">04 — Plano de Vendas</div>
+  <div class="h1">As 5 Engrenagens de Vendas</div>
+  <div class="divider"></div>
+  <p class="lead">O plano de vendas é estruturado em 5 motores complementares que operam em paralelo. Os quatro primeiros são orgânicos e relacionais — a base real da estratégia. O quinto, pago, atua exclusivamente como amplificador.</p>
+  <!-- MINDMAP SVG -->
+  <div class="mindmap-wrap">
+    <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+      <defs>
+        <radialGradient id="cg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#4455ff" stop-opacity=".22"/>
+          <stop offset="100%" stop-color="#4455ff" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="gf" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Glow center -->
+      <ellipse cx="480" cy="268" rx="120" ry="80" fill="url(#cg)"/>
+      <!-- Lines -->
+      <line x1="415" y1="228" x2="190" y2="105" stroke="#4455ff" stroke-width="1.5" stroke-opacity=".45" stroke-dasharray="6,4"/>
+      <line x1="545" y1="228" x2="770" y2="105" stroke="#4455ff" stroke-width="1.5" stroke-opacity=".45" stroke-dasharray="6,4"/>
+      <line x1="395" y1="268" x2="100" y2="290" stroke="#4455ff" stroke-width="1.5" stroke-opacity=".45" stroke-dasharray="6,4"/>
+      <line x1="565" y1="268" x2="860" y2="290" stroke="#4455ff" stroke-width="1.5" stroke-opacity=".45" stroke-dasharray="6,4"/>
+      <line x1="480" y1="315" x2="480" y2="435" stroke="#4455ff" stroke-width="1.5" stroke-opacity=".35" stroke-dasharray="5,4"/>
+      <!-- CENTER -->
+      <rect x="380" y="218" width="200" height="100" rx="16" fill="#2b35d4" filter="url(#gf)"/>
+      <text x="480" y="256" text-anchor="middle" fill="white" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">60</text>
+      <text x="480" y="276" text-anchor="middle" fill="rgba(255,255,255,.75)" font-family="Inter,sans-serif" font-size="11" font-weight="600" letter-spacing="2">PARTICIPANTES</text>
+      <text x="480" y="296" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Inter,sans-serif" font-size="10" letter-spacing="1">META DO EVENTO</text>
+      <!-- NODE 1 — Patrocinadores (top-left) -->
+      <rect x="32" y="42" width="262" height="126" rx="13" fill="rgba(43,53,212,.3)" stroke="#4455ff" stroke-width="1.2"/>
+      <circle cx="62" cy="105" r="14" fill="#2b35d4"/>
+      <text x="62" y="110" text-anchor="middle" fill="white" font-size="14"></text>
+      <text x="86" y="70" fill="#7b8cff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5">ENGRENAGEM 01</text>
+      <text x="86" y="90" fill="white" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">Patrocinadores</text>
+      <text x="86" y="110" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">10–20 sponsors × 3–5 convidados</text>
+      <text x="86" y="128" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Potencial: 30 a 100+ vendas</text>
+      <text x="86" y="146" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Motor principal do evento</text>
+      <!-- NODE 2 — Lives (top-right) -->
+      <rect x="666" y="42" width="262" height="126" rx="13" fill="rgba(43,53,212,.3)" stroke="#4455ff" stroke-width="1.2"/>
+      <circle cx="696" cy="105" r="14" fill="#2b35d4"/>
+      <text x="696" y="110" text-anchor="middle" fill="white" font-size="14"></text>
+      <text x="720" y="70" fill="#7b8cff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5">ENGRENAGEM 02</text>
+      <text x="720" y="90" fill="white" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">Lives + Giveaway</text>
+      <text x="720" y="110" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">7–10 lives nos perfis dos sponsors</text>
+      <text x="720" y="128" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Giveaway de 3 ingressos gratuitos</text>
+      <text x="720" y="146" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Amplia alcance e seguidores</text>
+      <!-- NODE 3 — Lista Quente (left) -->
+      <rect x="14" y="230" width="248" height="120" rx="13" fill="rgba(43,53,212,.3)" stroke="#4455ff" stroke-width="1.2"/>
+      <circle cx="44" cy="290" r="14" fill="#2b35d4"/>
+      <text x="44" y="295" text-anchor="middle" fill="white" font-size="14"></text>
+      <text x="68" y="258" fill="#7b8cff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5">ENGRENAGEM 03</text>
+      <text x="68" y="278" fill="white" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700">Lista Quente</text>
+      <text x="68" y="298" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">+100 prospects com interesse</text>
+      <text x="68" y="316" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Abordagem direta e personalizada</text>
+      <text x="68" y="334" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Maior taxa de conversão esperada</text>
+      <!-- NODE 4 — Conteúdo Orgânico (right) -->
+      <rect x="698" y="230" width="248" height="120" rx="13" fill="rgba(43,53,212,.3)" stroke="#4455ff" stroke-width="1.2"/>
+      <circle cx="728" cy="290" r="14" fill="#2b35d4"/>
+      <text x="728" y="295" text-anchor="middle" fill="white" font-size="14"></text>
+      <text x="752" y="258" fill="#7b8cff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5">ENGRENAGEM 04</text>
+      <text x="752" y="278" fill="white" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Conteúdo Orgânico</text>
+      <text x="752" y="298" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Perfil Carlos Brito — 15k seguidores</text>
+      <text x="752" y="316" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">Posts, Reels e Stories + CTAs</text>
+      <text x="752" y="334" fill="rgba(154,160,204,.9)" font-family="Inter,sans-serif" font-size="11">30 dias de conteúdo estratégico</text>
+      <!-- NODE 5 — Tráfego Pago (bottom) -->
+      <rect x="290" y="440" width="380" height="80" rx="13" fill="rgba(15,15,60,.7)" stroke="rgba(68,85,255,.35)" stroke-width="1.2" stroke-dasharray="5,3"/>
+      <circle cx="322" cy="480" r="14" fill="rgba(43,53,212,.5)"/>
+      <text x="322" y="485" text-anchor="middle" fill="white" font-size="14"></text>
+      <text x="346" y="462" fill="#7b8cff" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.5">ENGRENAGEM 05 — AMPLIFICADOR EXTRA</text>
+      <text x="346" y="483" fill="white" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700">Tráfego Pago · $500 em Meta Ads</text>
+      <text x="346" y="502" fill="rgba(154,160,204,.75)" font-family="Inter,sans-serif" font-size="11">Reconhecimento de marca na região · Suporte às outras engrenagens</text>
+    </svg>
+  </div>
+</div>
+<!--
+     05 — DETALHAMENTO DAS ENGRENAGENS
+ -->
+<div class="section-alt">
+  <div class="full-section">
+    <div class="label">05 — Detalhamento das Engrenagens</div>
+    <div class="h1">Como cada motor funciona</div>
+    <div class="divider"></div>
+    <div class="engines-grid">
+      <!-- Engrenagem 1 -->
+      <div class="engine-card">
+        <div class="engine-ghost-num">01</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <div class="badge">Motor Principal</div>
+          <div class="badge" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--muted);">Responsavel: Carlos Brito</div>
+        </div>
+        <div class="engine-title">Ativação de Patrocinadores</div>
+        <div class="fc">
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 1 — Contato</div>
+            <div class="fc-step-text">Carlos Brito contata lista de <strong>10 a 20 patrocinadores</strong> de forma direta e pessoal</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 2 — Compromisso</div>
+            <div class="fc-step-text">Cada patrocinador compromete-se a trazer <strong>3 a 5 pessoas</strong> — amigos, clientes ou parceiros</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 3 — Projeção</div>
+            <div class="fc-step-text">
+              <strong>Conservador:</strong> 10 sponsors × 3 = 30 vendas<br/>
+              <strong>Realista:</strong> 10 sponsors × 4 = 40 vendas<br/>
+              <strong>Otimista:</strong> 20 sponsors × 5 = 100+ vendas
+            </div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-result">
+            <div class="fc-result-label">Resultado Esperado</div>
+            <div class="fc-result-text">Meta de 60 alcancada com este motor sozinho no cenário otimista</div>
+          </div>
+        </div>
+      </div>
+      <!-- Engrenagem 2 -->
+      <div class="engine-card">
+        <div class="engine-ghost-num">02</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <div class="badge">Engajamento</div>
+          <div class="badge" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--muted);">Responsavel: Carlos Brito</div>
+        </div>
+        <div class="engine-title">Lives com Giveaway</div>
+        <div class="fc">
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 1 — Parceria com Sponsor</div>
+            <div class="fc-step-text">Carlos Brito realiza <strong>7 a 10 lives</strong> nos perfis dos patrocinadores, nos 10 dias antes do evento</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 2 — Regras do Giveaway</div>
+            <div class="fc-step-text">Para concorrer: assistir à live + postar nos stories + marcar Carlos Brito + segui-lo</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 3 — Sorteio</div>
+            <div class="fc-step-text"><strong>3 ingressos</strong> sorteados aleatoriamente entre todos os participantes das lives realizadas</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-result">
+            <div class="fc-result-label">Resultado Esperado</div>
+            <div class="fc-result-text">Crescimento de seguidores + buzz regional + reconhecimento do evento</div>
+          </div>
+        </div>
+      </div>
+      <!-- Engrenagem 3 -->
+      <div class="engine-card">
+        <div class="engine-ghost-num">03</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <div class="badge">Conversão Direta</div>
+          <div class="badge" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--muted);">Responsavel: Carlos Brito</div>
+        </div>
+        <div class="engine-title">Lista Quente de Prospects</div>
+        <div class="fc">
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 1 — Base de Dados</div>
+            <div class="fc-step-text">Carlos Brito identifica lista de <strong>mais de 100 pessoas</strong> que já declararam interesse no evento ou em seu trabalho</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 2 — Abordagem</div>
+            <div class="fc-step-text">Mensagem <strong>direta, personalizada e individual</strong> para cada prospect — nunca em massa</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 3 — Conversão</div>
+            <div class="fc-step-text">Prospect acessa a landing page e realiza a compra do ingresso via plataforma de pagamento</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-result">
+            <div class="fc-result-label">Resultado Esperado</div>
+            <div class="fc-result-text">Maior taxa de conversão entre todos os motores — publico ja aquecido e familiarizado</div>
+          </div>
+        </div>
+      </div>
+      <!-- Engrenagem 4 -->
+      <div class="engine-card">
+        <div class="engine-ghost-num">04</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <div class="badge">Autoridade &amp; Alcance</div>
+          <div class="badge" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); color:var(--muted);">Responsavel: Carlos Brito</div>
+        </div>
+        <div class="engine-title">Conteudo Organico</div>
+        <div class="fc">
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 1 — Perfil de Carlos (15k)</div>
+            <div class="fc-step-text">Publicacoes diarias por <strong>30 dias</strong> sobre lideranca, inteligencia emocional e empreendedorismo com CTAs para o evento</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 2 — Perfis Uptalk (76k)</div>
+            <div class="fc-step-text">Stories e posts nos perfis <strong>@ingles.doimigrante</strong> (56k) e <strong>@uptalk</strong> (20k) — audiencia local de alto engajamento em abril</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-step">
+            <div class="fc-step-label">Passo 3 — Direcao</div>
+            <div class="fc-step-text">Todo conteudo direciona para a <strong>landing page</strong> com link de compra do ingresso</div>
+          </div>
+          <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+          <div class="fc-result">
+            <div class="fc-result-label">Resultado Esperado</div>
+            <div class="fc-result-text">Autoridade local consolidada + vendas organicas + audiencia aquecida para o evento</div>
+          </div>
+        </div>
+      </div>
+      <!-- Engrenagem 5 (full width) -->
+      <div class="engine-card engine-full engine-extra">
+        <div class="engine-ghost-num">05</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+          <div class="badge badge-ghost">Amplificador Extra</div>
+          <div class="badge" style="background:rgba(68,85,255,0.2); border:1px solid rgba(68,85,255,0.5); color:var(--blue-light);">Responsavel: Uptalk Growth</div>
+        </div>
+        <div class="engine-title">Trafego Pago — $500 em Meta Ads</div>
+        <div class="engine-full-inner">
+          <div class="fc">
+            <div class="fc-step">
+              <div class="fc-step-label">Passo 1 — Configuracao</div>
+              <div class="fc-step-text">Uptalk Growth cria e configura campanhas com os <strong>10 roteiros em video</strong> gravados por Carlos Brito</div>
+            </div>
+            <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+            <div class="fc-step">
+              <div class="fc-step-label">Passo 2 — Segmentacao</div>
+              <div class="fc-step-text">Anuncios direcionados para a regiao de <strong>Goose Creek, Charleston, Cane Bay e Somerville</strong> — foco hiperlocal</div>
+            </div>
+            <div class="fc-arrow"><div class="fc-arrow-line"></div></div>
+            <div class="fc-step">
+              <div class="fc-step-label">Passo 3 — Otimizacao</div>
+              <div class="fc-step-text">Acompanhamento e ajuste continuo das campanhas pela Uptalk Growth ao longo do periodo</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px; justify-content:center;">
+            <div class="fc-result">
+              <div class="fc-result-label">Objetivo Primario</div>
+              <div class="fc-result-text">Reconhecimento de marca do evento na regiao de Charleston</div>
+              <div class="fc-result-sub">Gerar familiaridade e antecipacao na comunidade local</div>
+            </div>
+            <div class="fc-result" style="border-color:rgba(68,85,255,0.4); background:rgba(43,53,212,0.15);">
+              <div class="fc-result-label">Objetivo Secundario — Bonus</div>
+              <div class="fc-result-text">Conversao direta de ingressos via anuncios</div>
+              <div class="fc-result-sub">Caso ocorra, representa resultado adicional e bem-vindo — nao e a expectativa principal</div>
+            </div>
+            <div class="fc-note">Os anuncios pagos atuam como <strong>suporte e aquecimento</strong> para os outros 4 motores. Sao o ultimo acelerador, nao o motor base da estrategia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--
+     06 — CRONOGRAMA
+ -->
+<div class="section">
+  <div class="label">06 — Cronograma de Execução</div>
+  <div class="h1">Linha do Tempo até o Evento</div>
+  <div class="divider"></div>
+  <p class="lead">Plano de execução ao longo das 4 semanas que antecedem o evento M.E.T.A. em 25 de abril de 2026.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">Semana 1<br/>25–31 Mar</div>
+      <div class="tl-body">
+        <div class="tl-title">Estruturação da Base</div>
+        <div class="tl-text">Definição e configuração da plataforma de vendas (Stripe ou similar) · Início do desenvolvimento da landing page · Configuração da conta de anúncios no Meta Business · Produção dos 10 roteiros de vídeo para Carlos Brito</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">Semana 2<br/>1–7 Abr</div>
+      <div class="tl-body">
+        <div class="tl-title">Lançamento &amp; Ativação</div>
+        <div class="tl-text">Landing page no ar com página de vendas ativa · Carlos Brito inicia contato com os patrocinadores · Gravações dos vídeos com os roteiros fornecidos · Primeiras publicações de conteúdo orgânico nas redes com CTAs · Abordagem inicial da lista quente de prospects</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">Semana 3<br/>8–17 Abr</div>
+      <div class="tl-body">
+        <div class="tl-title">Aceleração das Vendas</div>
+        <div class="tl-text">Continuidade da abordagem à lista quente · Início das lives com patrocinadores nos perfis dos sponsors · Lançamento das campanhas de tráfego pago · Publicações consistentes com CTAs estratégicos · Acompanhamento diário das métricas e otimização das campanhas</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">Semana 4<br/>18–24 Abr</div>
+      <div class="tl-body">
+        <div class="tl-title">Sprint Final &amp; Giveaway</div>
+        <div class="tl-text">Continuidade e encerramento das lives com patrocinadores · Anúncio e sorteio dos 3 ingressos do giveaway · Reforço da urgência nas campanhas pagas e orgânicas · Comunicações de "últimas vagas" · Confirmação e contato final com todos os participantes confirmados</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot green"></div>
+      <div class="tl-when green">25 Abr<br/>EVENTO</div>
+      <div class="tl-body">
+        <div class="tl-title green">Dia do Evento M.E.T.A.</div>
+        <div class="tl-text">60 participantes presenciais · Leonardo palestrando por 25-30 minutos sobre marketing nos EUA · Giulia presente gerando conteúdo orgânico · Captura de depoimentos, registros e resultados para uso futuro</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--
+     07 — META & RESULTADO ESPERADO
+ -->
+<div class="section-alt">
+  <div class="section">
+    <div class="label">07 — Meta &amp; Resultado Esperado</div>
+    <div class="h1">O que o sucesso parece?</div>
+    <div class="divider"></div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-val">60</div>
+        <div class="stat-lbl">Participantes presenciais no evento</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">5</div>
+        <div class="stat-lbl">Engrenagens de vendas ativas em paralelo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">100+</div>
+        <div class="stat-lbl">Prospects na lista quente de Carlos Brito</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">$800</div>
+        <div class="stat-lbl">Investimento financeiro total do evento</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">30 min</div>
+        <div class="stat-lbl">Palco de Leonardo como palestrante no evento</div>
+      </div>
+    </div>
+    <div class="goal-box">
+      <div class="goal-lbl">Meta Principal</div>
+      <div class="goal-num">60</div>
+      <div class="goal-lbl" style="margin-top:14px;">Participantes Presenciais</div>
+      <div class="goal-desc">Com as 5 engrenagens operando em paralelo, a meta de 60 pessoas é plenamente alcançável. Apenas a ativação dos patrocinadores, no cenário conservador, já representa entre 30 e 40 vendas. A combinação de todos os motores — patrocinadores, lista quente, lives, conteúdo orgânico e tráfego pago — torna o sucesso do evento não apenas possível, mas provável.</div>
+    </div>
+  </div>
+</div>
+<!--
+     RODAPÉ
+ -->
+<div class="footer">
+  <div class="footer-brand">UPTALK GROWTH × CARLOS BRITO</div>
+  <div class="footer-sub">Plano de Parceria Estratégica · Evento M.E.T.A. · 25 de Abril de 2026 · Charleston, SC</div>
+  <div class="footer-email">Elaborado por Uptalk Growth · sales@uptalkgrowth.com</div>
+</div>
+</body>
+</html>
